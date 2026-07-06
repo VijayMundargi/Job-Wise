@@ -4,7 +4,14 @@ dotenv.config();
 import routes from "./routes.js";
 const app = express();
 import cors from 'cors'
+import { v2 as cloudinary } from 'cloudinary';
 
+
+cloudinary.config({ 
+        cloud_name: process.env.CLOUD_NAME, 
+        api_key: process.env.API_KEY, 
+        api_secret: process.env.API_SECRET
+    });
 
 app.use(cors())
 app.use(express.json({limit:"50mb"}));
